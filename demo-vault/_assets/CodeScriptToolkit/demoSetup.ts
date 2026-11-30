@@ -32,7 +32,7 @@ const FIXTURE_NOTES: Record<string, string> = {
   [`${DEMO_FOLDER_PATH}/Rename me.md`]: [
     '# Rename me',
     '',
-    'This is the note the [01 Smart rename](<../../01 Smart rename.md>) demo renames. With this note active, run **`Smart Rename`: Invoke** and give it a new title.',
+    'This is the note the [01 Smart rename](<../../01 Smart rename.md>) demo renames. With this note active, run `Smart Rename: Invoke` and give it a new title.',
     '',
     'Two notes link here - [References/Note A](<./References/Note A.md>) and [References/Note B](<./References/Note B.md>). After the rename, their links will keep showing "Rename me" as their display text instead of switching to the new name.',
     ''
@@ -68,7 +68,7 @@ const LINK_FIXTURE_NOTES: Record<string, string> = {
     '---',
     '# Note with links',
     '',
-    'Put the cursor inside any link below and run **`Smart Rename`: Invoke on link under cursor**. The link\'s *target* is renamed; this note keeps its own name.',
+    'Put the cursor inside any link below and run `Smart Rename: Invoke on link under cursor`. The link\'s *target* is renamed; this note keeps its own name.',
     '',
     'Walkthrough in [03 Rename the link target](<../../03 Rename the link target.md>).',
     '',
