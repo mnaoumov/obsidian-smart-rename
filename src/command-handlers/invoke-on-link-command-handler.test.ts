@@ -1,3 +1,4 @@
+import type { CommandSwitches } from '@mnaoumov/obsidian-lib/command-handlers/command-switches';
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type {
   App as AppOriginal,
@@ -46,6 +47,7 @@ interface CreateHandlerOptions {
 interface TestableHandler {
   readonly canExecuteEditor: (editor: Editor, context: MarkdownFileInfo) => boolean;
   readonly executeEditor: (editor: Editor, context: MarkdownFileInfo) => Promise<void>;
+  readonly shouldAddCommandToSubmenu: () => boolean;
   readonly shouldAddToEditorMenu: (editor: Editor, context: MarkdownFileInfo) => boolean;
 }
 
@@ -105,6 +107,20 @@ describe('InvokeOnLinkCommandHandler', () => {
     expect(command.id).toBe('invoke-on-link');
     expect(command.name).toBe('Invoke on link under cursor');
     expect(command.icon).toBe('edit-3');
+  });
+
+  it('should stay out of a submenu even when the command switches ask for one', async () => {
+    const { handler } = createHandler();
+    const registrationContext = castTo<Parameters<InvokeOnLinkCommandHandler['onRegistered']>[0]>({
+      commandSwitchesProvider: (): CommandSwitches => ({ isCommandShownInMenus: () => true, shouldAddCommandsToSubmenu: true }),
+      menuEventRegistrar: {
+        registerEditorMenuEventHandler: vi.fn(),
+        registerMarkdownViewportMenuEventHandler: vi.fn()
+      }
+    });
+    await castTo<InvokeOnLinkCommandHandler>(handler).onRegistered(registrationContext);
+
+    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   describe('canExecuteEditor', () => {

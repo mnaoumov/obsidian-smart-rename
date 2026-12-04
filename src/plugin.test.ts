@@ -4,6 +4,7 @@ import type {
   PluginManifest
 } from 'obsidian';
 
+import { CommandHandlerComponent } from '@mnaoumov/obsidian-lib/command-handlers/command-handler-component';
 import { noopAsync } from '@mnaoumov/typescript-lib/function';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
 import { strictProxy } from '@mnaoumov/typescript-test-toolkit/strict-proxy';
@@ -114,6 +115,14 @@ describe('Plugin', () => {
     const addSettingTabSpy = vi.spyOn(plugin, 'addSettingTab');
     await plugin.onload();
     expect(addSettingTabSpy).toHaveBeenCalled();
+  });
+
+  it('should attach the command switches with the menu entries kept out of a submenu by default', async () => {
+    const setCommandSwitchesSpy = vi.spyOn(CommandHandlerComponent.prototype, 'setCommandSwitches');
+    await createLoadedPlugin(createApp());
+
+    const commandSwitches = setCommandSwitchesSpy.mock.lastCall?.[0];
+    expect(commandSwitches?.shouldAddCommandsToSubmenu).toBe(false);
   });
 
   it('should wire the registered command to check the active file via the smart rename component', async () => {

@@ -61,6 +61,19 @@ export class InvokeOnLinkCommandHandler extends EditorCommandHandler {
     await this.smartRenameComponent.smartRename(file);
   }
 
+  /**
+   * Keeps the entry out of a submenu, whatever the user's submenu switch says.
+   *
+   * The entry sits in the editor menu's shared `selection` section, and the library names a submenu after the
+   * handler's section. So a submenu here would be titled `selection` and would also take in every other item in
+   * that section. The submenu switch still groups the file-menu entry.
+   *
+   * @returns Always `false`.
+   */
+  protected override shouldAddCommandToSubmenu(): boolean {
+    return false;
+  }
+
   protected override shouldAddToEditorMenu(editor: Editor, context: MarkdownFileInfo): boolean {
     super.shouldAddToEditorMenu(editor, context);
     return true;

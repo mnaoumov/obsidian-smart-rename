@@ -39,6 +39,8 @@ Renames a note and rewrites its backlinks so each one **keeps displaying the old
 
 **The control strip is `@mnaoumov/obsidian-lib`'s, not ours.** `ModalCommandBuilder` from `@mnaoumov/obsidian-lib/modals/modal-command-builder`, passed to `prompt()` as `commandBuilder`. The default `Instructions` render mode gives real inline checkboxes, which matters on mobile where there is no modifier key to press. Do not hand-roll a modal here.
 
+**The command switches default to no submenu, and the link-target entry never takes one.** The settings tab gets `commandHandlerComponent`, so it has the library's Commands and menus section. `defaultShouldAddCommandsToSubmenu: false` keeps the menus as they were, because each menu holds one entry of this plugin. `InvokeOnLinkCommandHandler` overrides `shouldAddCommandToSubmenu()` to return `false`: its entry sits in the editor menu's shared `selection` section, and the library names the submenu after the section, so a submenu would be titled `selection` and would take in the other items of that section.
+
 **The rename intent dialog previews resolved paths.** Its old and new paths include the folder and extension, with the destination reflecting filename sanitization. Each path uses the library's code-chip helper on its own row. The three action buttons stay in one grid row; their labels wrap within their columns on narrow screens. The layout lives in `src/rename-intent-modal.scss`.
 
 ## Testing traps this repo has already hit

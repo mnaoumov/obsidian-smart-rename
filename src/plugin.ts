@@ -25,6 +25,9 @@ export class Plugin extends PluginBase {
     this.pluginSettingsComponent = pluginSettingsComponent;
     this.addChild(
       new PluginSettingsTabComponent({
+        commandHandlerComponent: this.commandHandlerComponent,
+        // Each context menu holds one entry of this plugin, and a submenu around one entry is only an extra click.
+        defaultShouldAddCommandsToSubmenu: false,
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
