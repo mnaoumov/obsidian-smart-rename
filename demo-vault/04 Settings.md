@@ -66,3 +66,12 @@ Manual equivalent: set **Invalid characters action** back to *Error*, **Replacem
 
 - `shouldSupportNonMarkdownFiles`
   - make the command and context menu available for non-markdown files too.
+
+## Commands and menus
+
+The last section of the settings tab governs the two context-menu entries: `Smart rename` in the file menu and `Smart rename link target` in the editor menu. It is stored under `__obsidianLib.commandSwitches`:
+
+- `hiddenCommandIds`
+  - the commands taken out of the context menus. Empty by default. Turn a command's switch off to take its entry out, or click **Hide all** to take out both; **Reset** puts them back. A hidden command still runs from the Command Palette and its hotkeys.
+- `shouldAddCommandsToSubmenu`
+  - on or off. Off by default: each entry is in the menu itself. On: the file-menu entry moves into a submenu named after the plugin. The editor-menu entry stays where it is, because it shares the editor menu's selection group with other items.
