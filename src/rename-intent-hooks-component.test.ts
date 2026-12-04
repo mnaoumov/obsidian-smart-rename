@@ -1,5 +1,6 @@
 import type {
   App as AppOriginal,
+  TAbstractFile,
   TFile,
   WorkspaceLeaf
 } from 'obsidian';
@@ -48,6 +49,24 @@ interface Fixture {
   readonly settings: PluginSettings;
 }
 
+interface RenameItemStub {
+  readonly file: TAbstractFile;
+}
+
+/**
+ * A file explorer view as Obsidian 1.16 shapes it: no `saveRename`, a `rename` controller with an `onSave` option.
+ */
+class FileExplorerControllerViewStub {
+  public readonly fileItems: Record<string, FileTreeItemStub> = {};
+  public readonly rename = {
+    cancel: vi.fn(),
+    // eslint-disable-next-line unicorn/name-replacements -- Obsidian's own property name.
+    opts: {
+      onSave: async (_item: RenameItemStub, _title: string): Promise<string> => await originalOnSave()
+    }
+  };
+}
+
 class FileExplorerViewStub {
   public fileBeingRenamed: null | TFile = null;
 
@@ -62,6 +81,7 @@ class FileExplorerViewStub {
   }
 }
 
+const originalOnSave = vi.fn(() => Promise.resolve(''));
 const didOriginalSaveRename = vi.fn(() => Promise.resolve(true));
 const didOriginalSaveTitle = vi.fn(() => Promise.resolve(true));
 
@@ -341,6 +361,16 @@ describe('RenameIntentHooksComponent', () => {
       expect(fixture.renameWithIntent).not.toHaveBeenCalled();
     });
 
+    it('should patch the explorer once, when the leaves list it twice', async () => {
+      const view = new FileExplorerViewStub();
+      fixture = await createFixture([createExplorerLeaf(view), createExplorerLeaf(new FileExplorerViewStub())]);
+      startRename(view, fixture.markdownFile, 'NewTitle');
+
+      await view.saveRename();
+
+      expect(fixture.renameWithIntent).toHaveBeenCalledOnce();
+    });
+
     it('should leave it to Obsidian when the tree item is missing', async () => {
       const view = new FileExplorerViewStub();
       fixture = await createFixture([createExplorerLeaf(view)]);
@@ -349,6 +379,76 @@ describe('RenameIntentHooksComponent', () => {
       await view.saveRename();
 
       expect(didOriginalSaveRename).toHaveBeenCalled();
+    });
+  });
+
+  describe('file explorer rename controller (Obsidian 1.16)', () => {
+    function createControllerLeaf(view: FileExplorerControllerViewStub): WorkspaceLeaf {
+      return castTo<WorkspaceLeaf>({ view });
+    }
+
+    function save(view: FileExplorerControllerViewStub, file: TFile, title: string): Promise<string> {
+      return view.rename.opts.onSave({ file }, title);
+    }
+
+    it('should rename with intent when the explorer renames a markdown note', async () => {
+      const view = new FileExplorerControllerViewStub();
+      fixture = await createFixture([createControllerLeaf(view)]);
+
+      const error = await save(view, fixture.markdownFile, 'NewTitle');
+
+      expect(error).toBe('');
+      expect(view.rename.cancel).toHaveBeenCalled();
+      expect(fixture.renameWithIntent).toHaveBeenCalledWith({ file: fixture.markdownFile, typedTitle: 'NewTitle' });
+      expect(originalOnSave).not.toHaveBeenCalled();
+    });
+
+    it('should patch each view once, including one that appears later', async () => {
+      const firstView = new FileExplorerControllerViewStub();
+      const leaves = [createControllerLeaf(firstView)];
+      fixture = await createFixture(leaves);
+      const secondView = new FileExplorerControllerViewStub();
+      leaves.push(createControllerLeaf(secondView));
+
+      fixture.app.workspace.trigger('layout-change');
+      fixture.app.workspace.trigger('layout-change');
+      await save(firstView, fixture.markdownFile, 'NewTitle');
+      await save(secondView, fixture.markdownFile, 'OtherTitle');
+
+      expect(fixture.renameWithIntent).toHaveBeenCalledTimes(2);
+    });
+
+    it.each([
+      ['the name is unchanged', 'Note.md', 'Note'],
+      ['the name is empty', 'Note.md', ''],
+      ['the file is not markdown', 'Picture.png', 'Other']
+    ])('should leave it to Obsidian when %s', async (_description, path, text) => {
+      const view = new FileExplorerControllerViewStub();
+      fixture = await createFixture([createControllerLeaf(view)]);
+
+      await save(view, ensureNonNullable(fixture.app.vault.getFileByPath(path)), text);
+
+      expect(originalOnSave).toHaveBeenCalled();
+      expect(fixture.renameWithIntent).not.toHaveBeenCalled();
+    });
+
+    it('should leave a folder to Obsidian', async () => {
+      const view = new FileExplorerControllerViewStub();
+      fixture = await createFixture([createControllerLeaf(view)]);
+      const folder = await fixture.app.vault.createFolder('Folder');
+
+      await view.rename.opts.onSave({ file: folder }, 'Other');
+
+      expect(originalOnSave).toHaveBeenCalled();
+    });
+
+    it('should skip a view with no rename controller', async () => {
+      const view = new FileExplorerControllerViewStub();
+      fixture = await createFixture([castTo<WorkspaceLeaf>({ view: { fileItems: {} } }), createControllerLeaf(view)]);
+
+      await save(view, fixture.markdownFile, 'NewTitle');
+
+      expect(fixture.renameWithIntent).toHaveBeenCalledOnce();
     });
   });
 });

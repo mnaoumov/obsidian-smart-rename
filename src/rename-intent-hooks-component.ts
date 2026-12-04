@@ -17,10 +17,38 @@ import {
 import type { PluginSettingsComponent } from './plugin-settings-component.ts';
 import type { SmartRenameComponent } from './smart-rename-component.ts';
 
+/**
+ * The inline rename controller a file explorer view holds as `rename` since Obsidian 1.16, which replaced its
+ * `saveRename` method. Not in the typings yet.
+ */
+interface FileExplorerRenameController {
+  readonly cancel: () => void;
+  // eslint-disable-next-line unicorn/name-replacements -- Obsidian's own property name.
+  readonly opts: FileExplorerRenameOptions;
+}
+
+interface FileExplorerRenameItem {
+  readonly file: TAbstractFile;
+}
+
+interface FileExplorerRenameOptions {
+  /**
+   * Renames the item to the typed title, already trimmed. Resolves to an error message, empty on success.
+   */
+  readonly onSave: (item: FileExplorerRenameItem, title: string) => Promise<string>;
+}
+
 interface RenameIntentHooksComponentConstructorParams {
   readonly app: App;
   readonly pluginSettingsComponent: PluginSettingsComponent;
   readonly smartRenameComponent: SmartRenameComponent;
+}
+
+interface RenameIntentHooksComponentSaveFileExplorerRenameParams {
+  readonly controller: FileExplorerRenameController;
+  readonly fallback: () => Promise<string>;
+  readonly file: TAbstractFile;
+  readonly typedTitle: string;
 }
 
 interface RenameIntentHooksComponentSaveRenameParams {
@@ -42,7 +70,8 @@ interface RenameIntentHooksComponentSaveTitleParams {
  *
  * - `EditableFileView.saveTitle` - the inline title and the view header title, which is where F2 lands when either
  *   is shown;
- * - `FileExplorerView.saveRename` - the file explorer's inline rename;
+ * - the file explorer's inline rename: `FileExplorerView.saveRename` up to Obsidian 1.15, and the `onSave` option of
+ *   each explorer view's `rename` controller from 1.16;
  * - `FileManager.promptForFileRename` - the rename modal, opened by F2 when no title is shown and by the pane, tab
  *   and link menus.
  *
@@ -59,6 +88,7 @@ export class RenameIntentHooksComponent extends MonkeyAroundComponent {
   private readonly app: App;
   private readonly defaultNamedNewFiles = new WeakSet<TFile>();
   private isFileExplorerPatched = false;
+  private readonly patchedFileExplorerViews = new WeakSet<FileExplorerView>();
   private readonly pluginSettingsComponent: PluginSettingsComponent;
   private readonly smartRenameComponent: SmartRenameComponent;
 
@@ -119,24 +149,63 @@ export class RenameIntentHooksComponent extends MonkeyAroundComponent {
   }
 
   private patchFileExplorer(): void {
-    if (this.isFileExplorerPatched) {
-      return;
-    }
-
     for (const leaf of this.app.workspace.getLeavesOfType(ViewType.FileExplorer)) {
       if (!('fileItems' in leaf.view)) {
         continue;
       }
 
-      const prototype = castTo<FileExplorerView>(Object.getPrototypeOf(leaf.view));
-      this.registerMethodPatch({
-        $object: prototype,
-        methodName: 'saveRename',
-        patchHandler: ({ fallback, originalThis }) => this.saveRename({ fallback, view: originalThis })
-      });
-      this.isFileExplorerPatched = true;
+      const view = leaf.view;
+      const prototype = castTo<Partial<FileExplorerView>>(Object.getPrototypeOf(view));
+      if (typeof prototype.saveRename === 'function') {
+        // Obsidian 1.15: one method on the class, so the first loaded view patches every explorer.
+        if (!this.isFileExplorerPatched) {
+          this.registerMethodPatch({
+            $object: castTo<FileExplorerView>(prototype),
+            methodName: 'saveRename',
+            patchHandler: ({ fallback, originalThis }) => this.saveRename({ fallback, view: originalThis })
+          });
+          this.isFileExplorerPatched = true;
+        }
+
+        return;
+      }
+
+      this.patchFileExplorerRenameController(view);
+    }
+  }
+
+  /**
+   * Obsidian 1.16 and later: each explorer view saves its inline rename through its own controller, so every view
+   * is patched on its own, once.
+   */
+  private patchFileExplorerRenameController(view: FileExplorerView): void {
+    if (this.patchedFileExplorerViews.has(view)) {
       return;
     }
+
+    const controller = (view as Partial<Record<'rename', FileExplorerRenameController>>).rename;
+    if (typeof controller?.opts.onSave !== 'function') {
+      return;
+    }
+
+    this.patchedFileExplorerViews.add(view);
+    this.registerMethodPatch({
+      $object: controller.opts,
+      methodName: 'onSave',
+      patchHandler: ({ fallback, originalArguments: [item, typedTitle] }) => this.saveFileExplorerRename({ controller, fallback, file: item.file, typedTitle })
+    });
+  }
+
+  private async saveFileExplorerRename(params: RenameIntentHooksComponentSaveFileExplorerRenameParams): Promise<string> {
+    const { controller, fallback, file, typedTitle } = params;
+    if (!(file instanceof TFile) || !this.shouldIntercept(file) || !typedTitle || typedTitle === file.basename) {
+      return await fallback();
+    }
+
+    // Ends the inline edit first, so the blur the dialog causes finds nothing left to save a second time.
+    controller.cancel();
+    await this.smartRenameComponent.renameWithIntent({ file, typedTitle });
+    return '';
   }
 
   private async saveRename(params: RenameIntentHooksComponentSaveRenameParams): Promise<boolean> {
