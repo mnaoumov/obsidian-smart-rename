@@ -136,12 +136,12 @@ vi.mock('@obsidian-typings/obsidian-public-latest/implementations', async (impor
   isReferenceCache: (...$arguments: unknown[]): unknown => hoisted.mockIsReferenceCache(...$arguments)
 }));
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PluginSettingsComponent } from './plugin-settings-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { SmartRenameComponent } from './smart-rename-component.ts';
 
 interface BacklinkConversion {
