@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2.8.0
+
+This release has 3 new features, 1 fix and 3 documentation changes. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** add the command switches for the context-menu commands
+- make the frontmatter title key configurable
+- update the title key and first header only when they show the old title
+
+### Fixed
+
+- **rename-intent:** ask the rename intent on an explorer rename in Obsidian 1.16
+
+### Documentation
+
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+
 ## 2.7.1
 
 This release has 4 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
