@@ -2,54 +2,77 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-smart-rename)](https://github.com/mnaoumov/obsidian-smart-rename/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27smart-rename%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/smart-rename) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-smart-rename?label=Obsidian)](https://github.com/mnaoumov/obsidian-smart-rename/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-smart-rename)
 
-Rename a note in [Obsidian](https://obsidian.md/) and every link to it is rewritten — including the words your reader sees. A sentence that read "as covered in `[[Project brief]]`" silently becomes "as covered in `[[2026 Q3 plan]]`", and prose you wrote carefully now says something you did not write.
-
-This plugin renames the note and keeps the old title as the link's **display text**, so `[[Old title]]` becomes `[[New title|Old title]]` and your sentences still read the way you wrote them. The old title is also kept as an alias, so anything still looking for it finds it.
+Rename a note and keep every link to it reading the old title, so `[[Old title]]` becomes `[[New title|Old title]]`.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Four ways to link one note, all reading Rename me" width="600"></a>
-
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Smart Rename asks for the title and the steps to run" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Every link now points at Renamed note" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-4.png"><img src="images/screenshots/screenshot-desktop-4.png" alt="...and every one still reads Rename me" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-5.png"><img src="images/screenshots/screenshot-desktop-5.png" alt="The old title is kept as an alias, so search still finds it" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Four ways to link one note, all reading Rename me" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="Smart Rename asks for the title and the steps to run" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-mobile-3.png"><img src="images/screenshots/screenshot-mobile-3.png" alt="Every link now points at Renamed note" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-mobile-4.png"><img src="images/screenshots/screenshot-mobile-4.png" alt="...and every one still reads Rename me" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-mobile-5.png"><img src="images/screenshots/screenshot-mobile-5.png" alt="The old title is kept as an alias, so search still finds it" width="270"></a>
-</div>
-
-</details>
+<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/films/rename.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-smart-rename/HEAD/images/films/rename.png"><img src="images/films/rename.gif" alt="Smart rename link target renames Rename me to Renamed note from a note that links it four ways, every link is rewritten, and in Reading view every one still reads Rename me" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+- Links keep the words your reader sees: the note is renamed, the sentence that links to it is not.
+- The old title becomes an alias, so search and new links still find the note by it.
+- Rename a note from a link to it, without opening the note.
+- Obsidian's own renames ask whether to update the note's title and first heading too.
 
-**The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with a note ready to rename and backlinks ready to watch.
+## Quick start
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/smart-rename) and enable it.
+2. Open a note that other notes link to, and run `Smart Rename: Invoke` from the command palette, or pick **Smart rename** in the note's file menu.
+3. Type the new title and press Enter: every link now points at the new name and still reads the old title.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+The documentation is an interactive demo vault, with notes ready to rename and links ready to watch. You can open it by:
 
-1. Running the `Smart Rename: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `smart-rename-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-smart-rename/releases). It unzips into a single `smart-rename-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-smart-rename/), with nothing installed.
+2. Running the `Smart Rename: Open demo vault` command, on desktop.
+3. Downloading `smart-rename-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-smart-rename/releases).
 
-## What it does
+## Feature tour
 
-- **Backlinks keep their old display text.** `[[Old title]]` becomes `[[New title|Old title]]`, and a link that already had display text you chose is left alone — a plain rename was always right for those. Every link form, before and after, is worked through in the vault. [01 Smart rename](<./demo-vault/01 Smart rename.md>)
-- **The old title becomes an alias**, so searches and links using it still resolve — unless you untick it for that one rename. [01 Smart rename](<./demo-vault/01 Smart rename.md>)
-- **Every step is a checkbox in the rename prompt**, pre-ticked from your settings, so a single rename can skip the alias, the header or the link rewrites without a trip to Settings. [01 Smart rename](<./demo-vault/01 Smart rename.md>)
-- **Invalid characters are handled**, rather than the rename being refused, when the title you want cannot be a file name. [02 Invalid characters](<./demo-vault/02 Invalid characters.md>)
-- **A linked note can be renamed from where you link to it.** Put the cursor on a link, run the command, and the note that link points at is smart-renamed — you never open it. Works on wikilinks, markdown links, embeds and frontmatter links alike. [03 Rename the link target](<./demo-vault/03 Rename the link target.md>)
-- **The first header and a frontmatter title key** can be kept in sync with the new name. Only a value that still shows the old title is updated, so a custom header or title is left alone. The title key is `title` by default and can be set to any other frontmatter key, such as `name`. [04 Settings](<./demo-vault/04 Settings.md>)
-- **Obsidian's own renames ask what they are for.** Renaming a note through its inline title, the file explorer, F2 or a **Rename...** menu item offers to sync the frontmatter `title` and the first H1 to the new name (the default), to also keep the previous name, or to rename the file only. Renames made by other plugins, by sync or by scripts never ask, and neither does naming a just-created `Untitled` note. Works on mobile too. [05 Rename intent](<./demo-vault/05 Rename intent.md>)
+### Links keep their old display text
+
+A plain rename rewrites every link, and the words your reader sees change with it: "as covered in Project brief" silently becomes "as covered in 2026 Q3 plan". This plugin keeps the old title as each link's display text, in links in the note text and in properties alike. A link that already had display text you chose is left alone.
+
+More: [Smart rename](https://mnaoumov.dev/obsidian-smart-rename/guides/smart-rename/)
+
+### One prompt, every step a checkbox
+
+The rename prompt asks for the new title and shows each step as a checkbox, ticked from your settings: keep the old title in links, add it as an alias, update the `title` property, update the first heading. Clearing one changes that one rename only.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Smart Rename asks for the title and the steps to run" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Settings](https://mnaoumov.dev/obsidian-smart-rename/guides/settings/)
+
+### Rename the link target
+
+Put the cursor on a link and run `Smart Rename: Invoke on link under cursor`, or pick **Smart rename link target** in the editor menu, and the note the link points at is smart-renamed without being opened. It works on wikilinks, markdown links, embeds and links in properties.
+
+More: [Rename the link target](https://mnaoumov.dev/obsidian-smart-rename/guides/rename-the-link-target/)
+
+### Titles a file name cannot hold
+
+A title with a character a file name cannot carry, such as `:` or `?`, is refused with a notice by default, or the plugin strips the character or replaces it, as you choose. The file then gets a valid name, and the title as you typed it is kept as the note's display text.
+
+More: [Invalid characters](https://mnaoumov.dev/obsidian-smart-rename/guides/invalid-characters/)
+
+### Obsidian's own renames ask what they are for
+
+Renaming a note through its inline title, the file explorer, F2 or a **Rename...** menu item asks whether to update the `title` property and the first heading too, to also keep the previous name, or to rename the file only. Renames made by other plugins, by sync or by scripts never ask, and neither does naming a new `Untitled` note.
+
+More: [Rename intent](https://mnaoumov.dev/obsidian-smart-rename/guides/rename-intent/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-smart-rename/): the demo vault as a website, one guide per feature.
+- [Settings](https://mnaoumov.dev/obsidian-smart-rename/guides/settings/): every step's default, and the property that holds the title.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `smart-rename`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-smart-rename/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-smart-rename/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-smart-rename).
 
 ## See also
 
@@ -67,32 +90,6 @@ A copy of the vault ships with every release. You can access it via any of the f
 | [`Update Title on Rename`](https://community.obsidian.md/plugins/update-title-on-rename) | Automatic filename-to-title sync; preserves custom titles; no backlink/alias/header edits | Broader rename handling: backlinks, aliases and headers |
 
 Last searched for similar plugins on 2026-11-25.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/smart-rename).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-smart-rename).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `smart-rename`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
