@@ -39,7 +39,11 @@
     "unvalidated",
     "wdio",
     "Wikilink",
-    "wikilinks"
+    "wikilinks",
+    "dprint",
+    "edgedriver",
+    "esbuild",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
