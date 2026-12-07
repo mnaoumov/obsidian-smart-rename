@@ -21,6 +21,10 @@ Renames a note and rewrites its backlinks so each one **keeps displaying the old
 - `src/link-target.ts`, `src/invalid-character*.ts`, `src/title-key.ts` — the supporting concerns; `resolveTitleKey` is the one place the `Title key` setting falls back to `title`, read by both the title step and its prompt checkbox label.
 - `src/rename-intent-hooks-component.ts` / `rename-intent-modal.ts` / `rename-intent.ts` — the rename intent: Obsidian's own rename surfaces ask what a rename is for.
 
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-smart-rename/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`03 Rename the link target.md` is `guides/rename-the-link-target/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
+
 ## Non-obvious design decisions
 
 **The post-rename steps are per-rename, not per-setting.** `smartRename` seeds a mutable `PostRenameSteps` object from the settings and hands it both to the prompt's checkbox strip (which mutates it) and to the queued operation (which captures it). Nothing is written back to `data.json`: a checkbox scopes to one rename, and capturing the object means a settings change made while a rename is in flight cannot retroactively alter that rename.
