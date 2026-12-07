@@ -73,6 +73,6 @@ So the behavior is not even consistent between two instances of one control, and
 
 ## Commands
 
-`npm run lint` / `lint:fix`, `format:check`, `test` (unit), `test:coverage` (100% gate on all four counters), `lint:md`, `spellcheck`, `build`, then the integration projects: `test:integration:no-app`, `test:integration:desktop`, `test:integration:android`, and `npx vitest run --project=integration-tests:demo-vault`. `npm run capture:screenshots` is explicit and deliberately excluded from every integration project.
+`npm run lint` / `lint:fix`, `format:check`, `test` (unit), `test:coverage` (100% gate on all four counters), `lint:md`, `spellcheck`, `build`, then the integration projects: `test:integration:no-app`, `test:integration:desktop`, `test:integration:android`, and `npx vitest run --project=integration-tests:demo-vault`. `npm run capture:screenshots` and `npm run capture:films` (the README hero, `src/captures/`, encoded into `images/films/`) are explicit and deliberately excluded from every integration project. `npm run docs:build` builds the documentation site.
 
 `npm run gate` runs every one of those except the integration projects, in that order. It is the release preflight itself rather than a copy of it, so it reaches `format:check`, `spellcheck`, `find-overexposed` and `test:coverage` - the four no other routine command does.
