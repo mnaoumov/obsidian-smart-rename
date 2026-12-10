@@ -28,6 +28,7 @@ export class Plugin extends PluginBase {
         commandHandlerComponent: this.commandHandlerComponent,
         // Each context menu holds one entry of this plugin, and a submenu around one entry is only an extra click.
         defaultShouldAddCommandsToSubmenu: false,
+        gitHubRepo: 'mnaoumov/obsidian-smart-rename',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
