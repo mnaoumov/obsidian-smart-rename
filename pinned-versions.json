@@ -10,6 +10,13 @@
     "that is actually present in the declared section; the script reports either mismatch."
   ],
   "pins": {
+    "@astrojs/markdown-satteri": {
+      "section": "devDependencies",
+      "why": "Held on 0.4.10 with astro 7.4.14: @mnaoumov/typescript-dev-toolkit 14.1.2 declares the optional peer @astrojs/markdown-satteri ^0.4.4, and a caret range lets the dependency sweep float it to 0.5.0, an invalid peer (npm ls reports it invalid). Dev-only: the docs site build.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/typescript-dev-toolkit/package.json','utf8')).peerDependencies['@astrojs/markdown-satteri'])\"",
+      "expect": "^0.4.4",
+      "manualCheck": "Lift together with the astro hold: when the toolkit peer range admits ^0.5, put back ^0.5.0 and delete this entry."
+    },
     "@microsoft/eslint-plugin-sdl": {
       "section": "overrides",
       "why": "Scoped override: forces eslint-plugin-n ^17.24.0 under @microsoft/eslint-plugin-sdl only, to clear GHSA-g3hv-75wg-m249 (minimatch ReDoS, >=7.0.0 <11.0.1). sdl 1.1.0 (its latest, reached through obsidian-dev-toolkit -> eslint-plugin-obsidianmd) pins eslint-plugin-n 17.10.3, which depends on minimatch 9. eslint-plugin-n 17.24.0 is the same major and depends on no minimatch at all. Dev-only: lint tooling, never shipped in main.js.",
@@ -23,6 +30,13 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@wdio/utils/package.json','utf8')).dependencies['@puppeteer/browsers'])\"",
       "expect": "^2.2.0",
       "manualCheck": "The check reads @wdio/utils's own declared range, not a version, because that range is what makes the override necessary. When it moves to ^3 or later, @wdio/utils no longer pulls extract-zip on its own and this override can be deleted along with this entry. A `require('@wdio/utils/package.json')` check would not work - its exports map does not expose package.json - hence the readFileSync form, which resolves relative to the package root the sweep runs from."
+    },
+    "astro": {
+      "section": "devDependencies",
+      "why": "Held on 7.4.14: astro 7.5.0 (2026-12-10) depends on @astrojs/markdown-satteri ^0.5.0, but @mnaoumov/typescript-dev-toolkit 14.1.2 declares the optional peer @astrojs/markdown-satteri ^0.4.4, so a caret range floats astro to 7.5 and npm refuses to resolve the tree. Dev-only: the docs site build, never shipped in main.js.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/typescript-dev-toolkit/package.json','utf8')).peerDependencies['@astrojs/markdown-satteri'])\"",
+      "expect": "^0.4.4",
+      "manualCheck": "When the toolkit peer range admits @astrojs/markdown-satteri ^0.5, put back caret ranges (astro ^7.5.0, @astrojs/markdown-satteri ^0.5.0), delete this entry, and run npm run docs:build."
     },
     "deepmerge-ts": {
       "section": "overrides",
@@ -44,13 +58,6 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/micromark-extension-math/package.json','utf8')).dependencies.katex)\"",
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later the override and this entry can both go."
-    },
-    "obsidian-integration-testing": {
-      "section": "devDependencies",
-      "why": "Held on 18: obsidian-integration-testing 19.0.0 is out, but @mnaoumov/obsidian-dev-toolkit (15.2.0) declares the optional peer obsidian-integration-testing ^17.8.0 || ^18.0.0, so a caret range floats to 19 and npm refuses to resolve the tree (a peer conflict). 18.4.0 is the newest 18.x.",
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
-      "expect": "^17.8.0 || ^18.0.0",
-      "manualCheck": "When the toolkit peer range admits ^19, put back a caret range (^19.0.0), delete this entry, and re-run the integration tests."
     },
     "typescript": {
       "section": "devDependencies",
