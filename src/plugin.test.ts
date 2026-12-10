@@ -26,7 +26,8 @@ vi.mock('obsidian', async (importOriginal) => {
       return {
         // Click tracking is installed on the notice's containerEl by `@mnaoumov/obsidian-lib`.
         // So the stub exposes an element with addEventListener for showNotice to attach to.
-        containerEl: { addEventListener: vi.fn() },
+        // The Rename file replacement offer needs explicit close, so the library also adds classes to it.
+        containerEl: { addClass: vi.fn(), addEventListener: vi.fn() },
         hide: vi.fn(),
         setMessage: vi.fn()
       };
@@ -36,6 +37,11 @@ vi.mock('obsidian', async (importOriginal) => {
 
 // eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { Plugin } from './plugin.ts';
+
+interface AppWithCommands {
+  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- The test assigns the stub registry the mock lacks.
+  commands: unknown;
+}
 
 interface CommandsHolder {
   readonly commands__: Map<string, Command>;
@@ -54,6 +60,12 @@ function createAppMock(options?: Parameters<typeof App.createConfigured__>[0]): 
   const fileManager = appMock.asOriginalType__().fileManager;
   fileManager.promptForFileRename = vi.fn(noopAsync);
   fileManager.createNewFile = vi.fn();
+  // Not on the mock: the Rename file replacement reads the built-in command's name and patches the lookups.
+  castTo<AppWithCommands>(appMock).commands = {
+    commands: {},
+    findCommand: vi.fn(),
+    listCommands: vi.fn(() => [])
+  };
   return appMock;
 }
 

@@ -20,6 +20,7 @@ Renames a note and rewrites its backlinks so each one **keeps displaying the old
 - `src/plugin-settings.ts` / `-component.ts` / `-tab.ts` — the settings class, its persistence and its tab.
 - `src/link-target.ts`, `src/invalid-character*.ts`, `src/title-key.ts` — the supporting concerns; `resolveTitleKey` is the one place the `Title key` setting falls back to `title`, read by both the title step and its prompt checkbox label.
 - `src/rename-intent-hooks-component.ts` / `rename-intent-modal.ts` / `rename-intent.ts` — the rename intent: Obsidian's own rename surfaces ask what a rename is for.
+- `src/rename-file-replacement-component.ts` — the `Replace the built-in Rename file` setting: F2 opens the `Smart Rename` prompt.
 
 ## The documentation site is the demo vault
 
@@ -44,6 +45,8 @@ Renames a note and rewrites its backlinks so each one **keeps displaying the old
 **The control strip is `@mnaoumov/obsidian-lib`'s, not ours.** `ModalCommandBuilder` from `@mnaoumov/obsidian-lib/modals/modal-command-builder`, passed to `prompt()` as `commandBuilder`. The default `Instructions` render mode gives real inline checkboxes, which matters on mobile where there is no modifier key to press. Do not hand-roll a modal here.
 
 **The command switches default to no submenu, and the link-target entry never takes one.** The settings tab gets `commandHandlerComponent`, so it has the library's Commands and menus section. `defaultShouldAddCommandsToSubmenu: false` keeps the menus as they were, because each menu holds one entry of this plugin. `InvokeOnLinkCommandHandler` overrides `shouldAddCommandToSubmenu()` to return `false`: its entry sits in the editor menu's shared `selection` section, and the library names the submenu after the section, so a submenu would be titled `selection` and would take in the other items of that section.
+
+**F2 is taken over through the command lookup, never through the inline title.** `RenameFileReplacementComponent` is `@mnaoumov/obsidian-lib`'s `CoreCommandReplacementComponent` for `workspace:edit-file-title` (Obsidian's `Rename file`, default hotkey F2, which only puts the inline title into edit mode), answered with `invoke` while `shouldReplaceRenameFile` is on. No core plugin owns that command, so the offer notice has no Disable button. A click on the inline title never goes through the command, so it keeps the rename intent hook; `rename-file-replacement.desktop.integration.test.ts` presses a trusted F2 and clicks the title to prove both. The component re-reads the setting on every `saveSettings` and `loadSettings`, so the settings toggle needs no `onChanged` and a synced `data.json` takes effect too. Because the offer shows on load while the setting is off, `plugin.test.ts` gives its `Notice` stub an `addClass` and the app mock a `commands` registry.
 
 **The rename intent dialog previews resolved paths.** Its old and new paths include the folder and extension, with the destination reflecting filename sanitization. Each path uses the library's code-chip helper on its own row. The three action buttons stay in one grid row; their labels wrap within their columns on narrow screens. The layout lives in `src/rename-intent-modal.scss`.
 

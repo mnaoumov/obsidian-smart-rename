@@ -23,7 +23,7 @@ caption: Rename "Rename me" through Obsidian
 await require('/demoSetup.ts').startIntentRename(app);
 ```
 
-Manual equivalent: open that note and press F2, or click its inline title.
+Manual equivalent: open that note and press F2, or click its inline title. F2 asks the rename intent only while **Replace the built-in `Rename file`** is off; on, it opens the `Smart Rename` prompt directly, see [04 Settings](<./04 Settings.md>).
 
 Then:
 

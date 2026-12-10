@@ -6,6 +6,8 @@ import { isMarkdownFile } from '@mnaoumov/obsidian-lib/file-system';
 import type { PluginSettingsComponent } from '../plugin-settings-component.ts';
 import type { SmartRenameComponent } from '../smart-rename-component.ts';
 
+import { INVOKE_COMMAND_ID } from '../rename-file-replacement-component.ts';
+
 interface InvokeCommandHandlerConstructorParams {
   readonly pluginSettingsComponent: PluginSettingsComponent;
   readonly smartRenameComponent: SmartRenameComponent;
@@ -19,7 +21,7 @@ export class InvokeCommandHandler extends FileCommandHandler {
     super({
       fileMenuItemName: 'Smart rename',
       icon: 'edit-3',
-      id: 'invoke',
+      id: INVOKE_COMMAND_ID,
       name: 'Invoke'
     });
 

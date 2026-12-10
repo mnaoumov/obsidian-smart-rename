@@ -9,6 +9,7 @@ import { InvokeOnLinkCommandHandler } from './command-handlers/invoke-on-link-co
 import { PluginSettingsComponent } from './plugin-settings-component.ts';
 import { PluginSettingsTab } from './plugin-settings-tab.ts';
 import { PluginSettings } from './plugin-settings.ts';
+import { RenameFileReplacementComponent } from './rename-file-replacement-component.ts';
 import { RenameIntentHooksComponent } from './rename-intent-hooks-component.ts';
 import { SmartRenameComponent } from './smart-rename-component.ts';
 
@@ -23,6 +24,15 @@ export class Plugin extends PluginBase {
       })
     );
     this.pluginSettingsComponent = pluginSettingsComponent;
+    const renameFileReplacementComponent = this.addChild(
+      new RenameFileReplacementComponent({
+        app: this.app,
+        pluginId: this.manifest.id,
+        pluginName: this.manifest.name,
+        pluginNoticeComponent: this.pluginNoticeComponent,
+        pluginSettingsComponent
+      })
+    );
     this.addChild(
       new PluginSettingsTabComponent({
         commandHandlerComponent: this.commandHandlerComponent,
@@ -32,7 +42,8 @@ export class Plugin extends PluginBase {
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
-          pluginSettingsComponent
+          pluginSettingsComponent,
+          renameFileReplacementComponent
         })
       })
     );

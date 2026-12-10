@@ -24,6 +24,11 @@ await require('/demoSetup.ts').changeSettings(app, { invalidCharacterAction: 'Er
 
 Manual equivalent: set **Invalid characters action** back to *Error*, **Replacement character** to `_`, **Should store invalid title** on, both title options off, **Should update only matching title and header** on, and **Title key** to `title`.
 
+## Built-in commands
+
+- `shouldReplaceRenameFile`
+  - off by default. On: F2 and any other hotkey on Obsidian's `Rename file` command open the `Smart Rename` prompt for the active note, and the built-in command leaves the command palette. **Settings -> Hotkeys** still lists it, so its hotkeys can be seen and changed there. A click on the inline title does not go through the command, so it still edits the title in place, and asks the rename intent when that is on. When the setting is off, the plugin offers it once in a notice; any answer to that notice is remembered under `__obsidianLib.coreCommandReplacement`.
+
 ## Invalid characters
 
 - `invalidCharacterAction`

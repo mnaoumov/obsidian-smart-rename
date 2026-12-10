@@ -63,7 +63,9 @@ More: [Invalid characters](https://mnaoumov.dev/obsidian-smart-rename/guides/inv
 
 Renaming a note through its inline title, the file explorer, F2 or a **Rename...** menu item asks whether to update the `title` property and the first heading too, to also keep the previous name, or to rename the file only. Renames made by other plugins, by sync or by scripts never ask, and neither does naming a new `Untitled` note.
 
-More: [Rename intent](https://mnaoumov.dev/obsidian-smart-rename/guides/rename-intent/)
+Turn on **Replace the built-in `Rename file`**, off by default, and F2 or any other hotkey on that command opens the `Smart Rename` prompt for the active note instead, while a click on the inline title still edits it in place.
+
+More: [Rename intent](https://mnaoumov.dev/obsidian-smart-rename/guides/rename-intent/), [Settings](https://mnaoumov.dev/obsidian-smart-rename/guides/settings/)
 
 ## Documentation
 

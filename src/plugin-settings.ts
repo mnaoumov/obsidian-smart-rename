@@ -10,6 +10,7 @@ export class PluginSettings {
   public shouldAskRenameIntent = true;
   public shouldPreservePreviousDisplayTextInFrontmatterLinks = true;
   public shouldPreservePreviousDisplayTextInNoteLinks = true;
+  public shouldReplaceRenameFile = false;
   public shouldSaveLastRenameIntent = false;
   public shouldStoreInvalidTitle = true;
   public shouldSupportNonMarkdownFiles = true;
