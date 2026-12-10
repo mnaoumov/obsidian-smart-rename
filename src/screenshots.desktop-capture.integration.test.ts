@@ -87,7 +87,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, referenceNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, referenceNotePath }) {
       /*
        * Under the transport's ~30s per-closure cap, not at it. At 30_000 this ceiling was unreachable: the
        * whole eval is killed at the cap first, and reported as a bare transport timeout naming the harness
@@ -110,8 +110,9 @@ beforeAll(async () => {
       (app.workspace.rightSplit as WorkspaceSidedock).setSize(0);
       app.workspace.rightSplit.collapse();
 
-      // Each note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      // Each note opens with its own `# H1`, so the inline title doubles it. Set through the harness rather than
+      // `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);

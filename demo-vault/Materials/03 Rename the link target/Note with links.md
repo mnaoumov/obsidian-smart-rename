@@ -17,4 +17,4 @@ A markdown link: [the same note](<./Target note.md>)
 
 An embed: ![[Target note]]
 
-A link in frontmatter counts too - `Editor.getClickableTokenAt` reports nothing inside a frontmatter block, so a plugin built on clickable tokens could not offer the command there. This one parses the line instead, so it can.
+A link in properties counts too - `Editor.getClickableTokenAt` reports nothing inside the properties block, so a plugin built on clickable tokens could not offer the command there. This one parses the line instead, so it can.

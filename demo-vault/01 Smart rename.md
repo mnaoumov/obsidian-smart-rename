@@ -38,21 +38,21 @@ The rename prompt carries a checkbox for each of the five steps that run after t
 | Checkbox | Shortcut | Unticked, it skips |
 | --- | --- | --- |
 | Keep old title in note links | `Alt+1` | keeping the old title as display text in ordinary note links |
-| Keep old title in frontmatter links | `Alt+2` | keeping the old title as display text in frontmatter links |
+| Keep old title in property links | `Alt+2` | keeping the old title as display text in links inside properties |
 | Add old title as alias | `Alt+3` | adding the old title to the renamed note's `aliases` |
-| Update title key | `Alt+4` | updating the frontmatter title key (`title`, or the key set in **Title key**, which the checkbox then names) |
+| Update title key | `Alt+4` | updating the title property (`title`, or the key set in **Title key**, which the checkbox then names) |
 | Update first header | `Alt+5` | updating the note's first header |
 
 The last three apply to markdown notes only, so they are shown disabled when the file being renamed is anything else.
 
-Try it: start the rename again, untick **Add old title as alias**, and confirm with `Renamed note`. The renamed note has no `aliases` in its frontmatter, while both referencing notes still display the old title - that checkbox stayed ticked.
+Try it: start the rename again, untick **Add old title as alias**, and confirm with `Renamed note`. The renamed note has no `aliases` in its properties, while both referencing notes still display the old title - that checkbox stayed ticked.
 
 ## What it preserves
 
 - **Note links**
   - a bare `[[Rename me]]` becomes `[[Renamed note|Rename me]]`, keeping the old text visible (controlled by the note-links setting in [04 Settings](<./04 Settings.md>)).
-- **Frontmatter links**
-  - links inside YAML frontmatter get the same treatment (controlled by the frontmatter-links setting).
+- **Links in properties**
+  - links inside properties (the YAML frontmatter at the top of the note) get the same treatment (controlled by the property-links setting).
 - **The first header and a title key**
   - optionally kept in sync with the new name (see [04 Settings](<./04 Settings.md>)).
 - **The old title as an alias**

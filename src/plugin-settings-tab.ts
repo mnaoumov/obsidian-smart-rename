@@ -103,7 +103,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             }
           }),
           this.settingEx({
-            desc: 'Whether to update the title key in frontmatter.',
+            desc: 'Whether to update the title key in the note properties (frontmatter).',
             name: 'Should update title key',
             render: (setting) => {
               setting.addToggle((toggle) => {
@@ -113,7 +113,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
           }),
           this.settingEx({
             desc: createFragment((f) => {
-              f.appendText('The frontmatter key that holds the note title, such as ');
+              f.appendText('The property that holds the note title, such as ');
               appendCodeBlock(f, 'name');
               f.appendText(' or ');
               appendCodeBlock(f, 'heading');
@@ -174,8 +174,8 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             }
           }),
           this.settingEx({
-            desc: 'Whether to preserve the previous display text in frontmatter links.',
-            name: 'Should preserve previous display text in frontmatter links',
+            desc: 'Whether to preserve the previous display text in links inside properties (frontmatter).',
+            name: 'Should preserve previous display text in property links',
             render: (setting) => {
               setting.addToggle((toggle) => {
                 this.bind({ propertyName: 'shouldPreservePreviousDisplayTextInFrontmatterLinks', valueComponent: toggle });

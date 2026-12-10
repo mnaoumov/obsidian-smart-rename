@@ -4,7 +4,7 @@ Open **Settings -> Community plugins -> `Smart Rename`** to configure the plugin
 
 The five post-rename steps - the two display-text options, the alias, the title key and the first header - each also have a checkbox in the rename prompt itself, pre-ticked from the value set here. Changing a checkbox applies to that one rename and is never written back, so the settings below are the defaults rather than the last word; see [01 Smart rename](<./01 Smart rename.md>).
 
-The two title options are the ones worth seeing rather than reading - turn both on, run a rename from [01 Smart rename](<./01 Smart rename.md>), and watch the note's first header and frontmatter `title` follow the new name:
+The two title options are the ones worth seeing rather than reading - turn both on, run a rename from [01 Smart rename](<./01 Smart rename.md>), and watch the note's first header and `title` property follow the new name:
 
 ```code-button
 ---
@@ -49,9 +49,9 @@ Manual equivalent: set **Invalid characters action** back to *Error*, **Replacem
 - `shouldUpdateFirstHeader`
   - also update the first header of the note.
 - `shouldUpdateTitleKey`
-  - update the title key in the note's frontmatter, adding it when the note has none.
+  - update the title key in the note's properties (the YAML frontmatter at the top of the note), adding it when the note has none.
 - `titleKey`
-  - the frontmatter key that holds the note title, `title` by default. Set it to `name`, `heading` or a key in your own language when your vault keeps the display title there. The rename prompt checkbox names it, for example **Update name key**. Left empty, it falls back to `title`.
+  - the property that holds the note title, `title` by default. Set it to `name`, `heading` or a key in your own language when your vault keeps the display title there. The rename prompt checkbox names it, for example **Update name key**. Left empty, it falls back to `title`.
 - `shouldUpdateOnlyMatchingTitle`
   - on by default: update the first header and the `title` key only while they still show the old title, so a custom value is left alone. A note `Domain-driven Design (book)` whose first header is `# Domain-driven Design` keeps that header when renamed. A value holding characters the old file name could not, which `shouldStoreInvalidTitle` stores, still counts as the old title. Turn it off to overwrite both every time.
 
@@ -60,7 +60,7 @@ Manual equivalent: set **Invalid characters action** back to *Error*, **Replacem
 - `shouldPreservePreviousDisplayTextInNoteLinks`
   - keep the old title as display text in ordinary note links.
 - `shouldPreservePreviousDisplayTextInFrontmatterLinks`
-  - keep the old title as display text in links inside frontmatter.
+  - keep the old title as display text in links inside properties.
 
 ## Other
 

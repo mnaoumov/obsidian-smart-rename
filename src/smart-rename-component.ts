@@ -194,7 +194,7 @@ interface SmartRenameComponentUpdateTitleParams {
 
 const POST_RENAME_STEP_CHECKBOXES: readonly PostRenameStepCheckbox[] = [
   { isMarkdownOnly: false, key: '1', purpose: 'Keep old title in note links', stepName: 'shouldPreservePreviousDisplayTextInNoteLinks' },
-  { isMarkdownOnly: false, key: '2', purpose: 'Keep old title in frontmatter links', stepName: 'shouldPreservePreviousDisplayTextInFrontmatterLinks' },
+  { isMarkdownOnly: false, key: '2', purpose: 'Keep old title in property links', stepName: 'shouldPreservePreviousDisplayTextInFrontmatterLinks' },
   { isMarkdownOnly: true, key: '3', purpose: 'Add old title as alias', stepName: 'shouldAddOldTitleAsAlias' },
   { isMarkdownOnly: true, key: '4', purpose: (titleKey) => `Update ${titleKey} key`, stepName: 'shouldUpdateTitleKey' },
   { isMarkdownOnly: true, key: '5', purpose: 'Update first header', stepName: 'shouldUpdateFirstHeader' }

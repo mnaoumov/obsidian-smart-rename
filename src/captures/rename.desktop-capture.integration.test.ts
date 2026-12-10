@@ -108,14 +108,15 @@ beforeAll(async () => {
     poll({ app, referenceNotePath }): boolean {
       return Boolean(app.vault.getFileByPath(referenceNotePath));
     },
-    start({ app }): void {
+    async start({ app, lib: { useVaultConfig } }): Promise<void> {
       // Nothing but the note matters in the film: the file explorer and an empty right dock would take a third of it.
       app.workspace.leftSplit.collapse();
       (app.workspace.rightSplit as WorkspaceSidedock).setSize(0);
       app.workspace.rightSplit.collapse();
 
-      // Each note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      // Each note opens with its own `# H1`, so the inline title doubles it. Set through the harness rather than
+      // `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the film.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       /*
