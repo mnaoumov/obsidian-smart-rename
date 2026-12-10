@@ -65,6 +65,12 @@ Renaming a note through its inline title, the file explorer, F2 or a **Rename...
 
 More: [Rename intent](https://mnaoumov.dev/obsidian-smart-rename/guides/rename-intent/)
 
+### F2 opens the Smart Rename prompt
+
+Turn on **Replace the built-in Rename file**, off by default, and F2 or any other hotkey on Obsidian's `Rename file` command opens the `Smart Rename` prompt for the active note, and the built-in command leaves the command palette. A click on the inline title still edits it in place.
+
+More: [Settings](https://mnaoumov.dev/obsidian-smart-rename/guides/settings/)
+
 ## Documentation
 
 - [Documentation](https://mnaoumov.dev/obsidian-smart-rename/): the demo vault as a website, one guide per feature.

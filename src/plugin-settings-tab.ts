@@ -1,16 +1,46 @@
+import type { PluginSettingsTabBaseConstructorParams } from '@mnaoumov/obsidian-lib/plugin/plugin-settings-tab';
 import type { SettingDefinitionItem } from 'obsidian';
 
 import { appendCodeBlock } from '@mnaoumov/obsidian-lib/html-element';
 import { PluginSettingsTabBase } from '@mnaoumov/obsidian-lib/plugin/plugin-settings-tab';
 
 import type { PluginSettings } from './plugin-settings.ts';
+import type { RenameFileReplacementComponent } from './rename-file-replacement-component.ts';
 
 import { InvalidCharacterAction } from './invalid-character-action.ts';
 import { DEFAULT_TITLE_KEY } from './title-key.ts';
 
+interface PluginSettingsTabConstructorParams extends PluginSettingsTabBaseConstructorParams<PluginSettings> {
+  readonly renameFileReplacementComponent: RenameFileSettingTextProvider;
+}
+
+type RenameFileSettingTextProvider = Pick<RenameFileReplacementComponent, 'getSettingDescription' | 'getSettingName'>;
+
 export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
+  private readonly renameFileReplacementComponent: RenameFileSettingTextProvider;
+
+  public constructor(params: PluginSettingsTabConstructorParams) {
+    super(params);
+    this.renameFileReplacementComponent = params.renameFileReplacementComponent;
+  }
+
   protected override getSettingDefinitionItems(): SettingDefinitionItem[] {
     return [
+      this.settingGroupEx({
+        heading: 'Built-in commands',
+        items: [
+          this.settingEx({
+            desc: this.renameFileReplacementComponent.getSettingDescription(),
+            name: this.renameFileReplacementComponent.getSettingName(),
+            render: (setting) => {
+              setting.addToggle((toggle) => {
+                // The replacement re-reads the setting on every save, so the toggle needs no `onChanged`.
+                this.bind({ propertyName: 'shouldReplaceRenameFile', valueComponent: toggle });
+              });
+            }
+          })
+        ]
+      }),
       this.settingGroupEx({
         heading: 'Invalid characters',
         items: [

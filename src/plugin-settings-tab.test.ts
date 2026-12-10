@@ -54,7 +54,7 @@ describe('PluginSettingsTab', () => {
 
     const headings = tab.getSettingDefinitions().map((item) => 'heading' in item ? item.heading : '');
 
-    expect(headings).toStrictEqual(['Invalid characters', 'Rename intent', 'Title', 'Previous display text', 'Other']);
+    expect(headings).toStrictEqual(['Built-in commands', 'Invalid characters', 'Rename intent', 'Title', 'Previous display text', 'Other']);
   });
 
   it('should bind invalidCharacterAction setting', () => {
@@ -161,6 +161,15 @@ describe('PluginSettingsTab', () => {
     expect(getBoundKeys()).toContain('shouldSupportNonMarkdownFiles');
   });
 
+  it('should bind shouldReplaceRenameFile setting under the name the replacement gives', () => {
+    const tab = createSettingsTab(InvalidCharacterAction.Error);
+
+    renderRows(tab);
+
+    expect(getBoundKeys()).toContain('shouldReplaceRenameFile');
+    expect(collectRows(tab).map((row) => row.name)).toContain('Replace the built-in Rename file');
+  });
+
   it('should re-evaluate the predicates in place when onChanged fires for invalidCharacterAction', async () => {
     const tab = createSettingsTab(InvalidCharacterAction.Error);
 
@@ -252,7 +261,14 @@ function createMockSettingsComponent(invalidCharacterAction: InvalidCharacterAct
 function createSettingsTab(invalidCharacterAction: InvalidCharacterAction): PluginSettingsTab {
   const plugin = createMockPlugin(app);
   const pluginSettingsComponent = createMockSettingsComponent(invalidCharacterAction);
-  const tab = new PluginSettingsTab({ plugin, pluginSettingsComponent });
+  const tab = new PluginSettingsTab({
+    plugin,
+    pluginSettingsComponent,
+    renameFileReplacementComponent: {
+      getSettingDescription: (): DocumentFragment => createFragment(),
+      getSettingName: (): string => 'Replace the built-in Rename file'
+    }
+  });
   // The dropdown's `onChanged` asks Obsidian to re-evaluate the `disabled` predicates in place; there is no
   // rendered tab in a unit test, so neutralize it.
   tab.refreshDomState = vi.fn();
