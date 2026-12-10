@@ -17,13 +17,6 @@
       "expect": "17.10.3",
       "manualCheck": "Remove the override when sdl declares an eslint-plugin-n of 17.22 or later. Re-run npm audit and lint."
     },
-    "glob": {
-      "section": "overrides",
-      "why": "Clears GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass, glob >=9 <=14.0.1; patched 14.0.2). obsidian-integration-testing pins webdriverio 9, whose @wdio/config and archiver-utils still require glob ^10.2.2 and ^10.0.0, so no direct dependency update reaches the fix. Both call only the retained sync API (sync/globSync), which glob 14 keeps with its CommonJS build. Never use npm audit fix --force: it proposes downgrading the integration harness to 1.1.2.",
-      "check": "node -e \"const fs=require('node:fs');for(const p of ['@wdio/config','archiver-utils'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies.glob)\"",
-      "expect": "^10.2.2\n^10.0.0",
-      "manualCheck": "Remove the override when both consumers admit >=14.0.2. Re-run npm audit, the project gate and the @wdio/config / archiver-utils glob smoke checks."
-    },
     "@puppeteer/browsers": {
       "section": "overrides",
       "why": "Clears GHSA-jmr9-qjv8-65gv (extract-zip unvalidated symlink path traversal, 8 high advisories) and nothing else. extract-zip is vulnerable at every published version, so there is no patched version to override it to, and the direct dependency cannot be bumped either: obsidian-integration-testing is already latest and pins webdriverio, and even the newest webdriverio still reaches extract-zip through @wdio/utils -> @puppeteer/browsers ^2.x. @puppeteer/browsers@3 replaced extract-zip with modern-tar, so forcing 3.x on @wdio/utils - the only consumer left on 2.x - removes the subtree entirely. It also dedupes: puppeteer-core already brings 3.2.0 into this tree, so the override collapses two copies into one rather than adding anything. The major bump is safe because @wdio/utils imports only install, canDownload, resolveBuildId, detectBrowserPlatform, Browser, ChromeReleaseChannel, computeExecutablePath and the InstallOptions type, all still exported by 3.x with compatible signatures, and both packages are ESM-only. NEVER take the `npm audit fix --force` remedy here: it downgrades obsidian-integration-testing from 10.x to 1.1.2.",
@@ -38,12 +31,26 @@
       "expect": "^7.0.3",
       "manualCheck": "The check reads the range @wdio/utils declares, not a version, because that range is what forces the override. When it moves to ^8 or later the override and this entry can both go. Before lifting it, re-run the deepmergeCustom probe rather than trusting the range alone: @wdio/config passes a handler that reads `meta.key`, and that is precisely the API 8.0.0 renamed, so a regression there would be silent rather than a crash."
     },
+    "glob": {
+      "section": "overrides",
+      "why": "Clears GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass, glob >=9 <=14.0.1; patched 14.0.2). obsidian-integration-testing pins webdriverio 9, whose @wdio/config and archiver-utils still require glob ^10.2.2 and ^10.0.0, so no direct dependency update reaches the fix. Both call only the retained sync API (sync/globSync), which glob 14 keeps with its CommonJS build. Never use npm audit fix --force: it proposes downgrading the integration harness to 1.1.2.",
+      "check": "node -e \"const fs=require('node:fs');for(const p of ['@wdio/config','archiver-utils'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies.glob)\"",
+      "expect": "^10.2.2\n^10.0.0",
+      "manualCheck": "Remove the override when both consumers admit >=14.0.2. Re-run npm audit, the project gate and the @wdio/config / archiver-utils glob smoke checks."
+    },
     "katex": {
       "section": "overrides",
       "why": "Clears GHSA-238p-pmpm-9mq7 (KaTeX prototype pollution bypassing trust restrictions, >=0.11.0 <0.18.2), which also carried the advisories on micromark-extension-math and markdownlint. Reached only through the toolkit packages -> markdownlint -> micromark-extension-math@3.1.0 (its newest release), which declares katex ^0.16.0, so no bump reaches the fix. The 0.x minor jump is safe because nothing here ever runs KaTeX: markdownlint imports only `math` (the micromark syntax extension) from micromark-extension-math, and katex is required solely by its `mathHtml` half, which markdownlint never loads. NEVER take the `npm audit fix --force` remedy: it downgrades the toolkit packages. Mirrors the same override in obsidian-file-bundles.",
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/micromark-extension-math/package.json','utf8')).dependencies.katex)\"",
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later the override and this entry can both go."
+    },
+    "obsidian-integration-testing": {
+      "section": "devDependencies",
+      "why": "Held on 18: obsidian-integration-testing 19.0.0 is out, but @mnaoumov/obsidian-dev-toolkit (15.2.0) declares the optional peer obsidian-integration-testing ^17.8.0 || ^18.0.0, so a caret range floats to 19 and npm refuses to resolve the tree (a peer conflict). 18.4.0 is the newest 18.x.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
+      "expect": "^17.8.0 || ^18.0.0",
+      "manualCheck": "When the toolkit peer range admits ^19, put back a caret range (^19.0.0), delete this entry, and re-run the integration tests."
     },
     "typescript": {
       "section": "devDependencies",
