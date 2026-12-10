@@ -41,7 +41,7 @@
     "test:integration:desktop:performance": "jiti scripts/test-integration-desktop-performance.ts",
     "test:integration:no-app": "jiti scripts/test-integration-no-app.ts",
     "test:watch": "jiti scripts/test-watch.ts",
-    "version": "jiti scripts/version.ts"
+    "release": "jiti scripts/version.ts"
   },
   "overrides": {
     "@eslint/config-helpers": "$@eslint/config-helpers",
@@ -50,6 +50,7 @@
     },
     "@puppeteer/browsers": "^3.3.2",
     "@vitest/coverage-v8": "$@vitest/coverage-v8",
+    "css-what": "^8.1.0",
     "deepmerge-ts": "^8.0.2",
     "eslint": "$eslint",
     "glob": "^15.0.3",

@@ -40,8 +40,8 @@ Manual equivalent: rename the target back and undo the link rewrites.
   - including angle-bracketed and URL-encoded paths.
 - **Embeds**
   - the cursor may sit anywhere in `![[Target note]]`, the `!` included.
-- **Frontmatter links**
-  - Obsidian decorates no link inside a frontmatter block, so a plugin that asked Obsidian for the clickable token under the cursor could not offer this there. The line is parsed instead, so it can.
+- **Links in properties**
+  - Obsidian decorates no link inside the properties (the YAML frontmatter at the top of the note), so a plugin that asked Obsidian for the clickable token under the cursor could not offer this there. The line is parsed instead, so it can.
 - **Attachments and other non-markdown files**
   - only when the support-non-markdown-files setting is on, exactly as for the active-note command. See [04 Settings](<./04 Settings.md>).
 
