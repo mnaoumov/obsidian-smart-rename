@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2.9.0
+
+This release has 2 new features and 3 documentation changes. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** replace the built-in `Rename file` command with `Smart Rename`
+- **settings:** link the update notice straight to the repository changelog
+
+### Documentation
+
+- **agents:** name the film capture and the docs site build
+- **readme:** move to the four-audience shape with the rename film as hero
+- build the documentation site from the demo vault
+
 ## 2.8.0
 
 This release has 3 new features, 1 fix and 3 documentation changes. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
