@@ -20,7 +20,7 @@ Renames a note and rewrites its backlinks so each one **keeps displaying the old
 - `src/plugin-settings.ts` / `-component.ts` / `-tab.ts` — the settings class, its persistence and its tab.
 - `src/link-target.ts`, `src/invalid-character*.ts`, `src/title-key.ts` — the supporting concerns; `resolveTitleKey` is the one place the `Title key` setting falls back to `title`, read by both the title step and its prompt checkbox label.
 - `src/rename-intent-hooks-component.ts` / `rename-intent-modal.ts` / `rename-intent.ts` — the rename intent: Obsidian's own rename surfaces ask what a rename is for.
-- `src/rename-file-replacement-component.ts` — the `Replace the built-in Rename file` setting: F2 opens the Smart Rename prompt.
+- `src/rename-file-replacement-component.ts` — the `Replace the built-in Rename file` setting: F2 opens the `Smart Rename` prompt.
 
 ## The documentation site is the demo vault
 
