@@ -3,7 +3,7 @@
   "name": "Smart Rename",
   "version": "2.9.0",
   "minAppVersion": "1.15.1",
-  "description": "Renames notes keeping previous title in existing links.",
+  "description": "Rename a note and keep every link to it reading the old title, so [[Old title]] becomes [[New title|Old title]].",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov",
   "isDesktopOnly": false,
