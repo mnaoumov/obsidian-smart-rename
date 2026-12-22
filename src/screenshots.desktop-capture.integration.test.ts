@@ -116,11 +116,6 @@ beforeAll(async () => {
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
-
-      // A fresh vault shows the `Replace the built-in Rename file` offer on load, and it would sit over every frame.
-      for (const noticeEl of document.querySelectorAll('.notice')) {
-        noticeEl.detach();
-      }
     },
     input: { referenceNotePath: REFERENCE_NOTE_PATH },
     vaultPath: vaultPath()
