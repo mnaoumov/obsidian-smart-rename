@@ -55,6 +55,7 @@
     "eslint": "$eslint",
     "glob": "^15.0.3",
     "katex": "^0.19.1",
+    "parse5": "^8.1.1",
     "type-fest": "$type-fest",
     "typescript": "$typescript"
   },

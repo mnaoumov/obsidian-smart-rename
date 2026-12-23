@@ -11,6 +11,7 @@
   "words": [
     "backlink",
     "backlinks",
+    "domutils",
     "dprint",
     "edgedriver",
     "esbuild",
@@ -49,6 +50,9 @@
     "wdio",
     "Wikilink",
     "wikilinks"
+  ],
+  "ignoreRegExpList": [
+    "/GHSA(-[0-9a-z]{4}){3}/g"
   ],
   "ignoreWords": [],
   "import": [],
