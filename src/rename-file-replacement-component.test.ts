@@ -1,4 +1,7 @@
-import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type {
+  PluginNoticeComponent,
+  PluginNoticeComponentShowNoticeOptions
+} from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { AsyncEventRef } from '@mnaoumov/typescript-lib/async-events';
 import type {
   App,
@@ -115,9 +118,9 @@ describe('RenameFileReplacementComponent', () => {
     await waitForAllAsyncOperations();
 
     expect(showNotice).toHaveBeenCalledOnce();
-    const fragment = castTo<DocumentFragment>(showNotice.mock.calls[0]?.[0]);
-    const replaceButton = [...fragment.querySelectorAll('button')].find((button) => button.textContent.startsWith('Replace'));
-    replaceButton?.click();
+    const buttons = castTo<PluginNoticeComponentShowNoticeOptions | undefined>(showNotice.mock.calls[0]?.[1])?.buttons ?? [];
+    expect(buttons[0]?.text).toBe('Replace the built-in Rename file (recommended)');
+    await buttons[0]?.onClick();
     await waitForAllAsyncOperations();
 
     expect(settings.shouldReplaceRenameFile).toBe(true);

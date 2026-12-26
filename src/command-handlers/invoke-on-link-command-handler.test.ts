@@ -112,7 +112,12 @@ describe('InvokeOnLinkCommandHandler', () => {
   it('should stay out of a submenu even when the command switches ask for one', async () => {
     const { handler } = createHandler();
     const registrationContext = castTo<Parameters<InvokeOnLinkCommandHandler['onRegistered']>[0]>({
-      commandSwitchesProvider: (): CommandSwitches => ({ isCommandShownInMenus: () => true, shouldAddCommandsToSubmenu: true }),
+      commandSwitchesProvider: (): CommandSwitches => ({
+        isCommandShownInMenus: () => true,
+        isCommandShownInPalette: () => true,
+        onChanged: vi.fn(),
+        shouldAddCommandsToSubmenu: true
+      }),
       menuEventRegistrar: {
         registerEditorMenuEventHandler: vi.fn(),
         registerMarkdownViewportMenuEventHandler: vi.fn()
