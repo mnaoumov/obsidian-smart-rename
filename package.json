@@ -48,7 +48,6 @@
       "eslint-plugin-n": "^17.24.0"
     },
     "@puppeteer/browsers": "^3.3.2",
-    "@mnaoumov/obsidian-lib": "$@mnaoumov/obsidian-lib",
     "@vitest/coverage-v8": "$@vitest/coverage-v8",
     "css-what": "^8.1.0",
     "deepmerge-ts": "^8.0.2",
@@ -60,7 +59,7 @@
     "typescript": "$typescript"
   },
   "dependencies": {
-    "@mnaoumov/obsidian-lib": "^14.0.0",
+    "@mnaoumov/obsidian-lib": "^15.1.0",
     "@mnaoumov/typescript-lib": "^4.2.0"
   },
   "devEngines": {
@@ -76,7 +75,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/config-helpers": "^0.7.0",
-    "@mnaoumov/obsidian-dev-toolkit": "^19.1.0",
+    "@mnaoumov/obsidian-dev-toolkit": "^19.3.0",
     "@mnaoumov/typescript-dev-toolkit": "^16.1.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.66.0",
@@ -96,7 +95,7 @@
     "obsidian-integration-testing": "^19.0.0",
     "obsidian-test-mocks": "^8.2.0",
     "satori": "^0.64.3",
-    "satteri": "^0.11.7",
+    "satteri": "~0.11.7",
     "sharp": "^0.35.6",
     "type-fest": "^6.0.3",
     "typescript": "6.0.3",
