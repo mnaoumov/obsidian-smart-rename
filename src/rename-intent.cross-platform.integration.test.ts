@@ -127,6 +127,10 @@ describe('Rename intent dialog', () => {
         }
 
         // Naming the note through its inline title, as a user does right after New note.
+        // On a phone the offer to replace the built-in command covers the inline title until it is dismissed.
+        for (const noticeEl of activeDocument.querySelectorAll('.notice')) {
+          noticeEl.remove();
+        }
         await clickElement({ element: view.inlineTitleEl });
         await waitUntil({
           message: 'inline title did not take focus',
@@ -254,6 +258,10 @@ async function pickIntent(
         }
 
         // A real pointer click focuses the title the way a user starts a rename there.
+        // On a phone the offer to replace the built-in command covers the inline title until it is dismissed.
+        for (const noticeEl of activeDocument.querySelectorAll('.notice')) {
+          noticeEl.remove();
+        }
         await clickElement({ element: view.inlineTitleEl });
         await waitUntil({
           message: 'inline title did not take focus',
