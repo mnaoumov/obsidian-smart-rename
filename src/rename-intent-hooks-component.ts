@@ -134,7 +134,7 @@ export class RenameIntentHooksComponent extends MonkeyAroundComponent {
       patchHandler: ({ fallback, originalArguments: [titleEl], originalThis }) => this.saveTitle({ fallback, titleEl, view: originalThis })
     });
 
-    // The explorer view is created lazily, so its class is reached through the first loaded instance.
+    // The explorer view is created on demand, so its class is reached through the first loaded instance.
     this.addChild(new CallbackLayoutReadyComponent(this.app, this.patchFileExplorer.bind(this)));
     this.registerEvent(this.app.workspace.on('layout-change', this.patchFileExplorer.bind(this)));
   }
