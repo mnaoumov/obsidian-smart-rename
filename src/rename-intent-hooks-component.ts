@@ -1,4 +1,9 @@
-import type { FileExplorerView } from '@obsidian-typings/obsidian-public-latest';
+import type {
+  FileExplorerView,
+  FileTreeItem,
+  FolderTreeItem,
+  InlineRename
+} from '@obsidian-typings/obsidian-public-latest';
 import type {
   App,
   TAbstractFile
@@ -17,25 +22,17 @@ import {
 import type { PluginSettingsComponent } from './plugin-settings-component.ts';
 import type { SmartRenameComponent } from './smart-rename-component.ts';
 
+type FileExplorerItem = FileTreeItem | FolderTreeItem;
+
+type FileExplorerRenameController = InlineRename<FileExplorerItem>;
+
 /**
- * The inline rename controller a file explorer view holds as `rename` since Obsidian 1.16, which replaced its
- * `saveRename` method. Not in the typings yet.
+ * A file explorer view up to Obsidian 1.15, which saved its inline rename through a method of its class. The typings
+ * describe the view of the latest Obsidian, where the `rename` controller replaced these methods.
  */
-interface FileExplorerRenameController {
-  readonly cancel: () => void;
-  // eslint-disable-next-line unicorn/name-replacements -- Obsidian's own property name.
-  readonly opts: FileExplorerRenameOptions;
-}
-
-interface FileExplorerRenameItem {
-  readonly file: TAbstractFile;
-}
-
-interface FileExplorerRenameOptions {
-  /**
-   * Renames the item to the typed title, already trimmed. Resolves to an error message, empty on success.
-   */
-  readonly onSave: (item: FileExplorerRenameItem, title: string) => Promise<string>;
+interface LegacyFileExplorerView extends FileExplorerView {
+  readonly exitRename: () => void;
+  readonly saveRename: () => Promise<boolean>;
 }
 
 interface RenameIntentHooksComponentConstructorParams {
@@ -46,14 +43,14 @@ interface RenameIntentHooksComponentConstructorParams {
 
 interface RenameIntentHooksComponentSaveFileExplorerRenameParams {
   readonly controller: FileExplorerRenameController;
-  readonly fallback: () => Promise<string>;
+  readonly fallback: () => Promise<null | string>;
   readonly file: TAbstractFile;
   readonly typedTitle: string;
 }
 
 interface RenameIntentHooksComponentSaveRenameParams {
   readonly fallback: () => Promise<boolean>;
-  readonly view: FileExplorerView;
+  readonly view: LegacyFileExplorerView;
 }
 
 interface RenameIntentHooksComponentSaveTitleParams {
@@ -155,12 +152,12 @@ export class RenameIntentHooksComponent extends MonkeyAroundComponent {
       }
 
       const view = leaf.view;
-      const prototype = castTo<Partial<FileExplorerView>>(Object.getPrototypeOf(view));
+      const prototype = castTo<Partial<LegacyFileExplorerView>>(Object.getPrototypeOf(view));
       if (typeof prototype.saveRename === 'function') {
         // Obsidian 1.15: one method on the class, so the first loaded view patches every explorer.
         if (!this.isFileExplorerPatched) {
           this.registerMethodPatch({
-            $object: castTo<FileExplorerView>(prototype),
+            $object: castTo<LegacyFileExplorerView>(prototype),
             methodName: 'saveRename',
             patchHandler: ({ fallback, originalThis }) => this.saveRename({ fallback, view: originalThis })
           });
@@ -183,20 +180,20 @@ export class RenameIntentHooksComponent extends MonkeyAroundComponent {
       return;
     }
 
-    const controller = (view as Partial<Record<'rename', FileExplorerRenameController>>).rename;
+    const controller = (view as Partial<FileExplorerView>).rename;
     if (typeof controller?.opts.onSave !== 'function') {
       return;
     }
 
     this.patchedFileExplorerViews.add(view);
     this.registerMethodPatch({
-      $object: controller.opts,
+      $object: castTo<Required<FileExplorerRenameController['opts']>>(controller.opts),
       methodName: 'onSave',
       patchHandler: ({ fallback, originalArguments: [item, typedTitle] }) => this.saveFileExplorerRename({ controller, fallback, file: item.file, typedTitle })
     });
   }
 
-  private async saveFileExplorerRename(params: RenameIntentHooksComponentSaveFileExplorerRenameParams): Promise<string> {
+  private async saveFileExplorerRename(params: RenameIntentHooksComponentSaveFileExplorerRenameParams): Promise<null | string> {
     const { controller, fallback, file, typedTitle } = params;
     if (!(file instanceof TFile) || !this.shouldIntercept(file) || !typedTitle || typedTitle === file.basename) {
       return await fallback();

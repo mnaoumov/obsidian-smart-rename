@@ -67,10 +67,11 @@ vi.mock('obsidian', async (importOriginal) => {
     Notice: vi.fn(function NoticeStub(message: DocumentFragment | string) {
       noticeMessages.push(typeof message === 'string' ? message : message.textContent);
       return {
-        // Since `@mnaoumov/obsidian-lib` installs click tracking on the notice's containerEl, the stub must
-        // expose an element with addEventListener for showNotice to attach its listener to.
-        containerEl: { addEventListener: vi.fn() },
+        // Since `@mnaoumov/obsidian-lib` attaches listeners to the notice's containerEl and to its ownerDocument,
+        // the stub exposes a real element.
+        containerEl: createDiv(),
         hide: vi.fn(),
+        setAutoHide: vi.fn(),
         setMessage: vi.fn()
       };
     })
