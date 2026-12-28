@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2.10.0
+
+This release has 1 new feature, 2 fixes and 2 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **manifest:** give manifest.json the README's one-line description
+
+### Documentation
+
+- add .env.example with every key of .env
+- **demo-vault:** leave the start-note welcome out of the docs site
+
 ## 2.9.0
 
 This release has 2 new features and 3 documentation changes. 7 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

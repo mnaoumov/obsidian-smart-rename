@@ -1,8 +1,8 @@
 {
   "id": "smart-rename",
   "name": "Smart Rename",
-  "version": "2.9.0",
-  "minAppVersion": "1.15.1",
+  "version": "2.10.0",
+  "minAppVersion": "1.16.2",
   "description": "Rename a note and keep every link to it reading the old title, so [[Old title]] becomes [[New title|Old title]].",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov",
