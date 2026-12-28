@@ -2,7 +2,7 @@
 
 ## 2.10.0
 
-This release has 1 new feature, 2 fixes and 2 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+This release has 1 new feature, 3 fixes, 2 improvements and 2 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
 
 ### New
 
@@ -11,7 +11,13 @@ This release has 1 new feature, 2 fixes and 2 documentation changes. 9 maintenan
 ### Fixed
 
 - **settings:** never save the defaults over settings that could not be read
+- **aliases:** add the old title as an alias when `aliases` holds a single text value instead of a list
 - **manifest:** give manifest.json the README's one-line description
+
+### Improved
+
+- **notices:** hide informative notices, the update notice included, by themselves after 10 seconds
+- **notices:** fit the buttons of the update notice on one line
 
 ### Documentation
 
