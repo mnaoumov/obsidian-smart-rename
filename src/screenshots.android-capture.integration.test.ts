@@ -86,7 +86,7 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   setupDiagnostics = await evalInObsidian({
-    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, referenceNotePath }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, referenceNotePath, subjectNotePath }) {
       // A closure runs inside ONE Appium `execute/sync` call, which WebDriver
       // caps around 30s. A longer wait in here dies as an opaque `script
       // timeout` rather than a readable failure, so keep every wait under it.
@@ -95,9 +95,11 @@ beforeAll(async () => {
 
       app.changeTheme('obsidian');
 
+      // Both notes, because the pushed files reach the vault one by one and in no fixed order: with only the
+      // reference note awaited, the rename shots can start before the note they rename exists.
       await waitUntil({
-        message: 'the staged reference note to appear in the vault',
-        predicate: () => Boolean(app.vault.getFileByPath(referenceNotePath)),
+        message: 'the staged reference note and the note to rename to appear in the vault',
+        predicate: () => [referenceNotePath, subjectNotePath].every((path) => Boolean(app.vault.getFileByPath(path))),
         timeoutInMilliseconds: SETTLE_TIMEOUT_IN_MILLISECONDS
       });
 
@@ -111,7 +113,11 @@ beforeAll(async () => {
 
       return { isVaultReady: Boolean(app.vault.getFileByPath(referenceNotePath)) };
     },
-    input: { fontSizeInPixels: MOBILE_FONT_SIZE_IN_PIXELS, referenceNotePath: REFERENCE_NOTE_PATH },
+    input: {
+      fontSizeInPixels: MOBILE_FONT_SIZE_IN_PIXELS,
+      referenceNotePath: REFERENCE_NOTE_PATH,
+      subjectNotePath: SUBJECT_NOTE_PATH
+    },
     vaultPath: vaultPath()
   });
 });
