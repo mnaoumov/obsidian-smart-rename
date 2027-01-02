@@ -6,7 +6,7 @@
 
 First, open [Rename me](<./Materials/01 Smart rename/Rename me.md>) (the note this demo renames) and start the rename - the button does both:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open "Rename me" and start the rename
 ---
@@ -22,7 +22,7 @@ Then:
 
 Renaming is destructive, so trying a second variation normally means undoing the first by hand. This puts all three notes back exactly as they shipped:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the demo notes
 ---

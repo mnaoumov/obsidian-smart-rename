@@ -16,7 +16,7 @@ When the new name has characters a file name cannot hold, they are handled as [0
 
 The button opens [Rename me](<./Materials/01 Smart rename/Rename me.md>) and starts Obsidian's own rename on it, as F2 does:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Rename "Rename me" through Obsidian
 ---
@@ -31,7 +31,7 @@ Then:
 2. The rename intent dialog opens with **Rename and sync to title/H1** preselected. Press Enter, or pick another choice.
 3. Look at [References/Note A](<./Materials/01 Smart rename/References/Note A.md>): with the first or third choice its links follow the new name, and with the second they still read `Rename me`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the demo notes
 ---

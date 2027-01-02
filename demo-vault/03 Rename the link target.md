@@ -8,7 +8,7 @@ Put the cursor on a link and run `Smart Rename: Invoke on link under cursor` - t
 
 The button opens [Note with links](<./Materials/03 Rename the link target/Note with links.md>) and puts the cursor inside its first link:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open "Note with links" with the cursor on a link
 ---
@@ -23,7 +23,7 @@ Then:
 2. Type a new title, for example `Renamed target`, and confirm.
 3. [Note with links](<./Materials/03 Rename the link target/Note with links.md>) still has its own name, but every link in it now points at `Renamed target` while still reading `Target note`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the demo notes
 ---

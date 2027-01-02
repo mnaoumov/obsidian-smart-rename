@@ -6,21 +6,21 @@ Some characters (like `:` `/` `\` `*` `?`) cannot appear in a file name. `Smart 
 
 Pick which of the three behaviors to see, then start a rename and type a title containing an invalid character, such as `Chapter 1: Beginnings`:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Action - Error (the default)
 ---
 await require('/demoSetup.ts').changeSettings(app, { invalidCharacterAction: 'Error' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Action - Remove
 ---
 await require('/demoSetup.ts').changeSettings(app, { invalidCharacterAction: 'Remove' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Action - Replace (with `_`)
 ---
@@ -29,7 +29,7 @@ await require('/demoSetup.ts').changeSettings(app, { invalidCharacterAction: 'Re
 
 Manual equivalent for all three: choose from **Invalid characters action** in **Settings -> Community plugins -> `Smart Rename`** (and set **Replacement character** for the third).
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open "Rename me" and start the rename
 ---
@@ -42,7 +42,7 @@ await require('/demoSetup.ts').startRename(app);
 
 Each attempt changes the vault, so reset between runs:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the demo notes
 ---
