@@ -6,7 +6,7 @@ The five post-rename steps - the two display-text options, the alias, the title 
 
 The two title options are the ones worth seeing rather than reading - turn both on, run a rename from [01 Smart rename](<./01 Smart rename.md>), and watch the note's first header and `title` property follow the new name:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Also update the first header and the title key
 ---
@@ -15,7 +15,7 @@ await require('/demoSetup.ts').changeSettings(app, { shouldUpdateFirstHeader: tr
 
 Manual equivalent: turn on **Should update first header** and **Should update title key** below.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore every setting this vault changes
 ---
